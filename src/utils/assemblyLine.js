@@ -33,7 +33,8 @@ export function playRound(state, cfg, accion) {
   const prevUses = state.usos[accion.id] ?? 0
   const usos = { ...state.usos, [accion.id]: prevUses + 1 }
 
-  let tiempo = clamp(state.tiempo + (accion.tiempo ?? 0))
+  // El tiempo va en MINUTOS (parte en 720): su tope no es 100.
+  let tiempo = clamp(state.tiempo + (accion.tiempo ?? 0), 60, cfg.tiempoInicial)
   let costo = clamp(state.costo + (accion.costo ?? 0))
   let innovacion = clamp(state.innovacion + (accion.innovacion ?? 0))
 
@@ -53,7 +54,7 @@ export function playRound(state, cfg, accion) {
 }
 
 export function applyEvent(state, evento, efecto = {}) {
-  const tiempo = clamp(state.tiempo + (efecto.tiempo ?? 0))
+  const tiempo = clamp(state.tiempo + (efecto.tiempo ?? 0), 60, 720)
   const costo = clamp(state.costo + (efecto.costo ?? 0))
   const innovacion = clamp(state.innovacion + (efecto.innovacion ?? 0))
   return {

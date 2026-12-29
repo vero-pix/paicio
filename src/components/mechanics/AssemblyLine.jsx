@@ -149,9 +149,9 @@ export default function AssemblyLine({ episode, dailySeed, onComplete, onConcept
       </div>
 
       <div ref={metersRef} className="mt-4 space-y-2.5">
-        <LifeBar variant="vault" label="Tiempo por auto (minutos)" value={Math.max(0, Math.round(100 - (state.tiempo / 720) * 100))} />
+        <LifeBar variant="vault" label="Tiempo ahorrado por auto" value={Math.max(0, Math.round(100 - (state.tiempo / 720) * 100))} />
         {!cfg._hideCosto && (
-          <LifeBar variant="crowd" label="Costo unitario" value={Math.max(0, Math.round(100 - (state.costo / 100) * 100))} />
+          <LifeBar variant="crowd" label="Costo unitario" value={state.costo} unit="" />
         )}
       </div>
 

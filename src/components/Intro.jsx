@@ -11,8 +11,8 @@ const STEPS = [
   },
   {
     icon: '🌎',
-    title: 'Crisis que marcaron América Latina',
-    desc: 'Hiperinflación, corridas bancarias, deuda externa. Aprende la economía jugándola.',
+    title: 'De las grandes crisis a tu bolsillo',
+    desc: 'Hiperinflación, corridas bancarias, el cobre, las pensiones, el precio del tomate. Aprende la economía jugándola.',
     color: '#4FA3E3',
     bg: '#DCEBFA',
   },
@@ -50,15 +50,6 @@ export default function Intro({ onEnter }) {
           <p className="mt-0.5 font-nunito text-[0.8rem] font-bold text-ink-mute">
             economía que se juega, no se estudia
           </p>
-        </div>
-
-        {/* Tester badge sutil */}
-        <div className="mt-3 flex justify-center">
-          <span className="rounded-full px-3 py-1 font-nunito text-[0.6rem] font-extrabold uppercase tracking-wide"
-            style={{ background: '#FBDAD3', color: '#D24C39' }}
-          >
-            🛠️ Versión en desarrollo
-          </span>
         </div>
 
         {/* Empuja el contenido abajo */}

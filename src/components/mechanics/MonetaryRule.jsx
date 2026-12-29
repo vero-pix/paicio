@@ -125,7 +125,7 @@ export default function MonetaryRule({ episode, dailySeed, onComplete, onConcept
           meses={cfg.rondas}
           score={gl.score}
           accent={acc}
-          goalLabel={tut.tut?.goalChip ?? 'Domá la inflación sin que el desempleo se dispare'}
+          goalLabel={tut.tut?.goalChip ?? 'Doma la inflación sin que el desempleo se dispare'}
         />
       )}
 
@@ -138,9 +138,9 @@ export default function MonetaryRule({ episode, dailySeed, onComplete, onConcept
       </div>
 
       <div ref={metersRef} className="mt-4 space-y-2.5">
-        <LifeBar variant="flame" label="Inflación" value={100 - state.inflacion} />
-        <LifeBar variant="flame" label="Desempleo" value={100 - state.desempleo} />
-        <LifeBar variant="flame" label="Expectativa infl." value={100 - state.expectativa} />
+        <LifeBar variant="flame" label="Inflación" value={state.inflacion} max={40} />
+        <LifeBar variant="flame" label="Desempleo" value={state.desempleo} max={40} />
+        <LifeBar variant="flame" label="Expectativa infl." value={state.expectativa} max={40} />
         <LifeBar variant="vault" label="Credibilidad" value={state.credibilidad} />
       </div>
 

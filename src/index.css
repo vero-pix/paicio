@@ -41,8 +41,8 @@
   --color-panel: #fffbf3; /* tarjetas / paneles claros */
   --color-surface: #ffffff; /* chips, tarjetas sobre pantalla */
   --color-ink-warm: #3b2a17; /* texto principal (marrón, NO negro) */
-  --color-ink-soft: #8a7357; /* texto secundario */
-  --color-ink-mute: #b79a63; /* labels / captions */
+  --color-ink-soft: #725c3d; /* texto secundario */
+  --color-ink-mute: #86693a; /* labels / captions */
 
   /* Oro de marca (la moneda-$) */
   --color-gold: #f5b331;

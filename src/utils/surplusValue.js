@@ -50,7 +50,7 @@ export function applyEvent(state, _evento, efecto = {}) {
     ...state,
     capital: clamp(state.capital + (efecto.capital ?? 0)),
     moral: clamp(state.moral + (efecto.moral ?? 0)),
-    produccion: clamp(state.produccion + (efecto.produccion ?? 0)),
+    produccion: clamp(state.produccion + (efecto.produccion ?? 0), 0, 400),
   }
 }
 
@@ -63,7 +63,7 @@ export function playRound(state, actionId) {
     ronda: state.ronda + 1,
     capital: clamp(state.capital + acc.efecto.capital),
     moral: clamp(state.moral + acc.efecto.moral),
-    produccion: clamp(state.produccion + acc.efecto.produccion),
+    produccion: clamp(state.produccion + acc.efecto.produccion, 0, 400),
     historial: [...state.historial, { ronda: state.ronda, action: actionId }],
   }
 }

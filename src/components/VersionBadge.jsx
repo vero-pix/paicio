@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useEscape } from '../lib/animations.js'
 import { APP_VERSION, NOVEDADES } from '../data/version.js'
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -13,6 +14,7 @@ import { APP_VERSION, NOVEDADES } from '../data/version.js'
 // ─────────────────────────────────────────────────────────────────────────
 export default function VersionBadge() {
   const [open, setOpen] = useState(false)
+  useEscape(open, () => setOpen(false))
   const [refreshing, setRefreshing] = useState(false)
 
   // Recarga trayendo la última versión, saltando el caché del navegador.

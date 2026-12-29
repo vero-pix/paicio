@@ -176,7 +176,7 @@ export default {
         cooperate:
           '"Dejen de comprar piezas a terceros. Construyamos todo nosotros: del mineral al auto terminado."',
         betrayed:
-          '"Siguen comprando piezas afuera? No entienden la escala. Sigan pagando sobreprecio."',
+          '"¿Siguen comprando piezas afuera? No entienden la escala. Sigan pagando sobreprecio."',
       },
     },
   ],
@@ -293,7 +293,7 @@ export default {
     {
       id: 'innovacion',
       titulo: 'Un capataz inventa una mejora',
-      texto: 'Un trabajador sugiere mover la línea 30 cm más arriba. Suena tonto, pero ahorla segundos por auto que suman horas al día.',
+      texto: 'Un trabajador sugiere mover la línea 30 cm más arriba. Suena tonto, pero ahorra segundos por auto que suman horas al día.',
       icon: '💡',
       opciones: [
         {

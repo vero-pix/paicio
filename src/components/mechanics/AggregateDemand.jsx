@@ -124,7 +124,7 @@ export default function AggregateDemand({ episode, dailySeed, onComplete, onConc
           meses={cfg.rondas}
           score={gl.score}
           accent={acc}
-          goalLabel={tut.tut?.goalChip ?? 'Reactivá la economía sin disparar la inflación'}
+          goalLabel={tut.tut?.goalChip ?? 'Reactiva la economía sin disparar la inflación'}
         />
       )}
 

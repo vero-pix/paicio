@@ -32,7 +32,7 @@ export default function App() {
     backToSelect,
   } = useGameState()
 
-  const { save, totalStars, reputation } = useProgression()
+  const { progression, save, totalStars, reputation } = useProgression()
   const [activeLine, setActiveLine] = useState(null)
   const [newAchievements, setNewAchievements] = useState([])
 
@@ -68,8 +68,8 @@ export default function App() {
   // Guarda progreso al completar un episodio.
   function handleComplete(outcomeId, meta) {
     if (state.episodeId) {
+      const fueRetry = !!progression[state.episodeId]?.completed
       const nextP = save(state.episodeId, outcomeId, meta?.score)
-      const fueRetry = !!state.chosenPolicy
       const fresh = checkAchievements(nextP, { retried: fueRetry })
       if (fresh.length) setNewAchievements(fresh)
       // Analítica: partida completada (resultado + estrellas, anónimo).
@@ -111,8 +111,9 @@ export default function App() {
     setShowIntro(false)
   }
 
-  // Ticker.
-  const tickerActive = state.phase === 'negotiation'
+  // Ticker: solo corre en el episodio que lo muestra (Ep5). Antes corría en los
+  // 19 y re-renderizaba toda la app cada segundo.
+  const tickerActive = state.phase === 'negotiation' && episode?.mechanic === 'sequence'
   const ticker = episode?.ticker
   const { price, hyperinflation } = useInflation({
     startPrice: ticker?.precioInicial ?? 4800,
@@ -131,10 +132,12 @@ export default function App() {
           <LineSelect
             onSelect={setActiveLine}
             totalStars={totalStars}
+            progression={progression}
           />
         ) : (
           <EpisodeSelect
             line={activeLine}
+            progression={progression}
             episodes={episodes
               .filter((e) => e.line === activeLine)
               .sort((a, b) => a.numero - b.numero)}

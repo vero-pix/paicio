@@ -188,10 +188,10 @@ export default function BudgetFlow({ episode, dailySeed, onComplete, onConceptSe
       </div>
 
       <div ref={metersRef} className="mt-4 space-y-2.5">
-        <LifeBar variant="flame" label="Desempleo" value={100 - state.desempleo} />
-        <LifeBar variant="flame" label="Inflación" value={100 - state.inflacion} />
+        <LifeBar variant="flame" label="Desempleo" value={state.desempleo} max={40} />
+        <LifeBar variant="flame" label="Inflación" value={state.inflacion} max={40} />
         <LifeBar variant="vault" label="PIB" value={state.pib} />
-        <LifeBar variant="crowd" label="Deuda pública" value={100 - state.deuda} />
+        <LifeBar variant="crowd" label="Deuda pública" value={state.deuda} />
       </div>
 
       <ComboBadge combo={gl.combo} />

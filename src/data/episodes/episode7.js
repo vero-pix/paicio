@@ -56,7 +56,7 @@ export default {
 
   // Narración (al evaluar la situación).
   cellNarration: [
-    'El gobierno de Alan, el presidente anterior, fue un desastre: congeló precios, defaulted la deuda externa, quemó reservas. Dejó una hiperinflación de 7.650% y un país aislado del mundo.',
+    'El gobierno de Alan, el presidente anterior, fue un desastre: congeló precios, dejó de pagar la deuda externa, quemó reservas. Dejó una hiperinflación de 7.650% y un país aislado del mundo.',
     'El nuevo presidente prometió no aplicar shock. Lo aplicó al asumir. La noche del 8 de agosto de 1990 —el "Fujishock"— los precios de la gasolina subieron 3.000%, el tipo de cambio se devaluó 227% y los subsidios desaparecieron en 24 horas.',
     'Funcionó: la inflación cayó a 139% en un año. Pero el costo fue inmenso: la pobreza subió del 42% al 55%, el desempleo explotó y Sendero Luminoso aprovechó el caos para crecer.',
   ],
@@ -289,7 +289,7 @@ export default {
     {
       id: 'dolarParaleloPeru',
       titulo: 'El dólar paralelo se dispara',
-      texto: 'En la calle el dólar duplica su valor oficial. Todos los precios se reindexan al blue y la inflación de acomoda.',
+      texto: 'En la calle el dólar duplica su valor oficial. Todos los precios se reajustan al dólar paralelo y la inflación se acomoda.',
       icon: '💵',
       efecto: { inflacion: 7 },
     },

@@ -164,9 +164,16 @@ const MOTIFS = {
   ),
 }
 
-export default function EpisodeMotif({ id, className = '' }) {
+export default function EpisodeMotif({ id, className = '', fallback = null }) {
   const inner = MOTIFS[id]
-  if (!inner) return null
+  // Sin viñeta propia (p. ej. Microeconomía): usa el emoji del episodio para
+  // que el nodo del mapa nunca quede vacío.
+  if (!inner)
+    return fallback ? (
+      <span className="text-[1.6rem] leading-none" aria-hidden>
+        {fallback}
+      </span>
+    ) : null
   return (
     <svg
       viewBox="0 0 48 48"

@@ -98,7 +98,7 @@ export default {
     perfect: {
       id: 'perfect',
       concept: 'volatilidadCobre',
-      headlineWin: '¡MAESTRO CUECUERO! LE AGARRASTE EL RITMO AL COBRE',
+      headlineWin: '¡MAESTRO CUEQUERO! LE AGARRASTE EL RITMO AL COBRE',
       resultText:
         'Bailaste con el precio del cobre como un cuequero de fiesta: vendiste en los peaks, no entraste en pánico en las bajas, e invertiste cuando hubo viento a favor. Chile tiene colchón fiscal, Codelco está modernizado y el futuro se ve estable. El cobre baila, pero tú llevas la batuta.',
       scores: { cobre: 92, timing: 88, codelco: 80 },

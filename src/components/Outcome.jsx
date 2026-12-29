@@ -24,15 +24,34 @@ const DIMENSIONS = [
   { key: 'crecimiento', label: 'Crecimiento' },
 ]
 
-// Chips visibles en el veredicto (3, con etiqueta corta).
-const CHIPS = [
-  { key: 'estabilidad', label: 'Estabilidad' },
-  { key: 'empleo', label: 'Empleo' },
-  { key: 'confianza', label: 'Confianza' },
-]
+// Etiqueta corta de cada dimensión de puntaje. Cada episodio define sus propias
+// claves en `outcomes.*.scores`; los chips muestran las tres primeras.
+const SCORE_LABELS = {
+  estabilidad: 'Estabilidad',
+  empleo: 'Empleo',
+  confianza: 'Confianza',
+  crecimiento: 'Crecimiento',
+  produccion: 'Producción',
+  eficiencia: 'Eficiencia',
+  aprendizaje: 'Aprendizaje',
+  innovacion: 'Innovación',
+  impacto: 'Impacto',
+  capital: 'Capital',
+  explotacion: 'Plusvalía',
+  inflacion: 'Precios',
+  credibilidad: 'Credibilidad',
+  cobre: 'Cobre',
+  timing: 'Ritmo',
+  codelco: 'Codelco',
+  tasaReemplazo: 'Pensión',
+  cobertura: 'Cobertura',
+}
+const KINDS = ['perfect', 'partial', 'wrong']
 
 // Guiño de bandera por episodio (presentación).
-const FLAGS = { ep1: '🇧🇴', ep2: '🇦🇷', ep3: '🇨🇱', ep4: '🇧🇷', ep5: '🇧🇷' }
+const FLAGS = {
+  ep1: '🇧🇴', ep2: '🇦🇷', ep3: '🇨🇱', ep4: '🇧🇷', ep5: '🇧🇷', ep6: '🇲🇽', ep7: '🇵🇪', ep13: '🇨🇱',
+}
 
 // Color de un score según su nivel.
 function scoreColor(v) {
@@ -65,15 +84,19 @@ function computeScores(policy, allies) {
   return out
 }
 
-// Veredicto final: traduce el promedio de las métricas en la suerte del ministro.
-function verdict(globalScore) {
-  if (globalScore >= 72)
-    return { title: '¡Paicio a salvo!', color: '#2FB37E' }
-  if (globalScore >= 55)
-    return { title: 'Paicio resiste', color: '#35B98A' }
-  if (globalScore >= 42)
-    return { title: 'Paicio en vilo', color: '#F5A524' }
+// Veredicto final. Manda el resultado que devolvió la mecánica (perfect /
+// partial / wrong); el promedio solo matiza el título dentro de "perfect".
+function verdict(kind, globalScore) {
+  if (kind === 'perfect')
+    return globalScore >= 72
+      ? { title: '¡Paicio a salvo!', color: '#2FB37E' }
+      : { title: 'Paicio resiste', color: '#35B98A' }
+  if (kind === 'partial') return { title: 'Paicio en vilo', color: '#F5A524' }
   return { title: 'Paicio en ruinas', color: '#E8604F' }
+}
+
+function kindFromGlobal(g) {
+  return g >= 55 ? 'perfect' : g >= 42 ? 'partial' : 'wrong'
 }
 
 // Estrella (rellena o vacía), con pop opcional en la central.
@@ -122,19 +145,23 @@ export default function Outcome({
 
   const scores = useMemo(() => {
     if (isCustomMechanic || !policy) {
+      // Cada episodio trae sus propias dimensiones: se leen tal cual vienen.
       const out = {}
-      for (const d of DIMENSIONS)
-        out[d.key] = Math.max(0, Math.min(100, Math.round(policy?.scores?.[d.key] ?? 0)))
+      for (const [k, val] of Object.entries(policy?.scores ?? {}))
+        out[k] = Math.max(0, Math.min(100, Math.round(val)))
       return out
     }
     return computeScores(policy, allies)
   }, [policy, allies, isCustomMechanic])
 
-  const global = Math.round(
-    DIMENSIONS.reduce((s, d) => s + scores[d.key], 0) / DIMENSIONS.length,
-  )
-  const v = verdict(global)
-  const resultKind = global >= 55 ? 'perfect' : global >= 42 ? 'partial' : 'wrong'
+  const scoreKeys = Object.keys(scores)
+  const chips = scoreKeys.slice(0, 3).map((key) => ({ key, label: SCORE_LABELS[key] ?? key }))
+  const global = scoreKeys.length
+    ? Math.round(scoreKeys.reduce((s, k) => s + scores[k], 0) / scoreKeys.length)
+    : 0
+  // El resultado es el que entregó la mecánica; el promedio es solo respaldo.
+  const resultKind = KINDS.includes(policyId) ? policyId : kindFromGlobal(global)
+  const v = verdict(resultKind, global)
   const stars = resultKind === 'perfect' ? 3 : resultKind === 'partial' ? 2 : 1
   const repDelta = resultKind === 'perfect' ? 10 : resultKind === 'partial' ? 3 : -5
   const partida = partidaFor(resultKind)
@@ -147,9 +174,6 @@ export default function Outcome({
   // no es un dato real, es una referencia por desempeño.
   const score = mechanicResult?.score != null ? mechanicResult.score : Math.round(global * 12.5)
   const percentil = Math.max(3, Math.min(99, Math.round(global * 0.95 + 4)))
-  // Tensión de "casi": cuánto faltó para la siguiente estrella (umbrales 42/55).
-  const nextStarGap = stars === 1 ? 42 - global : stars === 2 ? 55 - global : null
-  const nearMiss = nextStarGap != null && nextStarGap > 0 && nextStarGap <= 6 ? stars + 1 : null
   const [shared, setShared] = useState(false)
 
   const isDaily = !!daily
@@ -169,7 +193,6 @@ export default function Outcome({
           `PAICIO · ${episode.paisReferencia.split(',')[0]} ${episode.año} ${flag}`,
           `${'⭐'.repeat(stars)}  ·  ${score} pts`,
           v.title,
-          `Superé al ${percentil}% de los ministros`,
           'https://paicio.economics.cl',
         ].join('\n')
     if (navigator.share) {
@@ -188,8 +211,11 @@ export default function Outcome({
   const real = episode.trendChart?.real ?? {}
   const historyText = policy?.history || real.nota || ''
 
-  const currentIdx = episodes.findIndex((e) => e.id === episode.id)
-  const nextEpisode = episodes.slice(currentIdx + 1).find((e) => !e.bloqueado)
+  // Siguiente episodio DENTRO de la misma línea (no salta a otra sin aviso).
+  const lineOf = (e) => e.line ?? 'crisis'
+  const nextEpisode = episodes
+    .filter((e) => !e.bloqueado && lineOf(e) === lineOf(episode) && e.numero > episode.numero)
+    .sort((a, b) => a.numero - b.numero)[0]
 
   const [revealed, setRevealed] = useState(false)
   const { fx, trigger } = useScreenFx()
@@ -200,7 +226,7 @@ export default function Outcome({
       sting(resultKind)
       if (resultKind === 'perfect') trigger('flash')
       else if (resultKind === 'wrong') trigger('shake')
-    }, 1700)
+    }, 900)
     return () => clearTimeout(t)
   }, [resultKind])
 
@@ -291,20 +317,10 @@ export default function Outcome({
                     de los ministros
                   </p>
                   <p className="mt-0.5 font-nunito text-[0.68rem] font-extrabold uppercase tracking-wide text-ink-mute/70">
-                    referencia
+                    estimación del juego
                   </p>
                 </div>
               </div>
-            )}
-
-            {/* Tensión de "casi": faltó poco para otra estrella. */}
-            {juicy && nearMiss && (
-              <p
-                className="mx-auto mt-2.5 rounded-full px-3 py-1 text-center font-nunito text-[0.76rem] font-bold"
-                style={{ background: '#FBE7C6', color: '#9A6B12' }}
-              >
-                ✨ Te faltó poco para {nearMiss} estrellas — ¡un intento más!
-              </p>
             )}
 
             {/* Reputación acumulada + delta */}
@@ -335,7 +351,7 @@ export default function Outcome({
                   {reputation}%
                 </span>
                 <span
-                  className={`animate-rise font-round text-[0.72rem] font-bold ${repDelta >= 0 ? 'text-good' : 'text-crisis-hot'}`}
+                  className={`animate-pop font-round text-[0.72rem] font-bold ${repDelta >= 0 ? 'text-good' : 'text-crisis-hot'}`}
                 >
                   {repDelta >= 0 ? `+${repDelta}` : repDelta}
                 </span>
@@ -344,7 +360,7 @@ export default function Outcome({
 
             {/* Chips de score */}
             <div className="mt-5 grid grid-cols-3 gap-2.5">
-              {CHIPS.map((c) => (
+              {chips.map((c) => (
                 <div
                   key={c.key}
                   className="shadow-card rounded-[16px] bg-surface px-2 py-3 text-center"
@@ -485,16 +501,16 @@ export default function Outcome({
                       className="candy flex-1 px-5 py-3.5 text-[1rem]"
                       style={{ '--face': '#35B98A', '--edge': '#1F9A6E' }}
                     >
-                      Siguiente crisis →
+                      Siguiente episodio →
                     </button>
                   ) : (
                     <button
                       type="button"
-                      onClick={onRestart}
+                      onClick={onExit}
                       className="candy flex-1 px-5 py-3.5 text-[1rem]"
                       style={{ '--face': acc.face, '--edge': acc.edge }}
                     >
-                      Completaste PAICIO · Jugar de nuevo
+                      Terminaste esta línea · Volver al mapa →
                     </button>
                   )}
                 </>
