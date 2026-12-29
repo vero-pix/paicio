@@ -51,9 +51,6 @@ function deltaLabel(label, n) {
 function telegraphPills(state, cfg, accion) {
   const prev = previewAction(state, cfg, accion)
   const pills = [deltaLabel('Inflación', prev.inflacion), deltaLabel('Apoyo', prev.apoyo)].filter(Boolean)
-  if (accion.id === 'dolarizar') {
-    pills.push('Sin deriva')
-  }
   return pills
 }
 

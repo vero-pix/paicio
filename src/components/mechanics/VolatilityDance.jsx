@@ -21,7 +21,7 @@ const ESTRATEGIAS = [
     id: 'venderAhora',
     label: 'Vender ahora',
     icon: '💰',
-    desc: 'Barra lenta y zona amplia. Fácil de timed, ganancia segura pero sin brillo.',
+    desc: 'Barra lenta y zona amplia. Fácil de acertar, ganancia segura pero sin brillo.',
   },
   {
     id: 'esperar',
@@ -82,7 +82,8 @@ function BarraPrecio({ speed, onTimed, onMissed, live }) {
       const p = Math.sin((elapsed / speed) * Math.PI) // -1 a 1
       const pos = (p + 1) * 50 // 0 a 100
       posRef.current = pos
-      if (barRef.current) barRef.current.style.transform = `translateX(${pos - 50}%)`
+      // Solo se mueve el indicador sobre el riel (el riel y la zona dorada quedan fijos).
+      if (barRef.current) barRef.current.style.left = `${pos}%`
       rafRef.current = requestAnimationFrame(tick)
     }
     rafRef.current = requestAnimationFrame(tick)
@@ -100,12 +101,11 @@ function BarraPrecio({ speed, onTimed, onMissed, live }) {
 
   return (
     <div
-      ref={barRef}
       className="relative mx-auto h-16 w-64 cursor-pointer select-none pt-2"
       onClick={handleClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && handleClick()}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleClick()}
       aria-label="Haz clic para vender cuando el precio esté en la zona dorada"
     >
       {/* riel de fondo */}
@@ -121,7 +121,8 @@ function BarraPrecio({ speed, onTimed, onMissed, live }) {
 
       {/* indicador (triángulo) */}
       <div
-        className="absolute top-0 h-5 w-1 -translate-x-1/2 rounded-full"
+        ref={barRef}
+        className="absolute left-1/2 top-1/2 h-9 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{ background: 'var(--color-gold)', boxShadow: '0 0 8px rgba(245,179,49,0.6)' }}
       />
     </div>

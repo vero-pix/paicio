@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useEscape } from '../lib/animations.js'
 import { visibleLines } from '../data/lines.js'
 import { helpForEpisode, turnosDe } from '../data/mechanicHelp.js'
 import { tutorialFor } from '../theme/tutorials.js'
@@ -121,7 +122,7 @@ function GeneralHelp() {
 
       <div className="mt-5 rounded-[16px] px-4 py-3" style={{ background: '#FBDAD3' }}>
         <p className="font-nunito text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[#D24C39]">
-          Eres tester
+          ¿Algo no funciona?
         </p>
         <p className="mt-1 font-nunito text-[0.82rem] leading-snug text-ink-soft">
           Si algo se rompe, confunde o se puede mejorar, toca el botón{' '}
@@ -134,6 +135,7 @@ function GeneralHelp() {
 
 export default function HelpButton({ episode = null, onShowWelcome }) {
   const [open, setOpen] = useState(false)
+  useEscape(open, () => setOpen(false))
 
   return (
     <>

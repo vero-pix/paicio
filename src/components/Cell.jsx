@@ -29,6 +29,10 @@ export default function Cell({ episode, onStart }) {
   const precio = Number(t?.precioInicial ?? 0).toLocaleString('es-CL')
   const unidad = t?.currency ?? ''
   const unidadSep = unidad === '%' ? '' : ' '
+  // Solo los episodios con un precio que de verdad sube muestran el dato y el
+  // aviso "y subiendo"; el resto (Orígenes, Chile, Micro…) va directo a la misión.
+  const subiendo = (t?.tasaInflacion ?? 1) > 1
+  const esCrisis = (episode.line ?? 'crisis') === 'crisis'
 
   return (
     <div className="on-cream relative">
@@ -53,7 +57,7 @@ export default function Cell({ episode, onStart }) {
           className="mt-4 inline-block w-fit rounded-full px-2.5 py-1 font-nunito text-[0.68rem] font-extrabold uppercase tracking-wide"
           style={{ background: acc.soft, color: acc.edge }}
         >
-          {episode.crisisHistorica} · Nivel {episode.numero}
+          {episode.crisisHistorica} · Episodio {episode.numero}
         </span>
 
         <h1 className="mt-2 text-balance font-round text-[2.1rem] font-bold leading-[1.05] text-ink-warm">
@@ -73,7 +77,7 @@ export default function Cell({ episode, onStart }) {
             style={{ background: 'radial-gradient(circle, rgba(245,179,49,.25), transparent 70%)' }}
           />
           <div className="relative">
-            <div className="flex items-center gap-3.5">
+            {t && <div className="flex items-center gap-3.5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[#F3E2C2] text-[1.6rem]">
                 {acc.icon}
               </span>
@@ -90,15 +94,17 @@ export default function Cell({ episode, onStart }) {
                   </span>
                 </div>
               </div>
-              <span
-                className="shrink-0 self-start rounded-full px-2 py-1 font-nunito text-[0.68rem] font-extrabold uppercase"
-                style={{ background: 'rgba(232,96,79,.2)', color: '#F5A88F' }}
-              >
-                ▲ y subiendo
-              </span>
-            </div>
+              {subiendo && (
+                <span
+                  className="shrink-0 self-start rounded-full px-2 py-1 font-nunito text-[0.68rem] font-extrabold uppercase"
+                  style={{ background: 'rgba(232,96,79,.2)', color: '#F5A88F' }}
+                >
+                  ▲ y subiendo
+                </span>
+              )}
+            </div>}
 
-            <div className="mt-3 flex items-start gap-3 rounded-[14px] bg-white/10 p-3">
+            <div className={`${t ? 'mt-3' : ''} flex items-start gap-3 rounded-[14px] bg-white/10 p-3`}>
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 style={{ background: '#DCEBFA', color: '#2F82C4' }}
@@ -143,7 +149,7 @@ export default function Cell({ episode, onStart }) {
           className="candy mt-4 w-full px-5 py-3.5 text-[1rem]"
           style={{ '--face': acc.face, '--edge': acc.edge }}
         >
-          Asumir el cargo →
+          {esCrisis ? 'Asumir el cargo →' : 'Empezar →'}
         </button>
       </div>
     </div>

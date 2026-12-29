@@ -3,7 +3,7 @@ import { episodes } from '../data/episodes/index.js'
 import { accentFor } from '../theme/accents.js'
 import Coin from './Coin.jsx'
 
-export default function LineSelect({ onSelect, totalStars }) {
+export default function LineSelect({ onSelect, totalStars, progression = {} }) {
   const lines = visibleLines(prototypesRevealed())
   const unlockedLines = lines.filter(
     (l) => l.unlocked || totalStars >= (l.requires?.stars ?? 0),
@@ -69,7 +69,7 @@ export default function LineSelect({ onSelect, totalStars }) {
           const locked = line.requires && totalStars < line.requires.stars
           const starsNeeded = line.requires ? line.requires.stars - totalStars : 0
           const lineEpisodes = episodes.filter((e) => e.line === line.id)
-          const completed = lineEpisodes.filter((e) => !e.bloqueado).length
+          const completed = lineEpisodes.filter((e) => progression[e.id]?.completed).length
 
           return (
             <button
@@ -135,7 +135,7 @@ export default function LineSelect({ onSelect, totalStars }) {
                   </span>
                 ) : (
                   <span className="font-nunito text-[0.7rem] font-bold text-ink-mute">
-                    {completed}/{lineEpisodes.length} episodios
+                    {completed}/{lineEpisodes.length} episodios jugados
                     {line.enConstruccion && (
                       <span className="ml-1.5 rounded-full bg-warn/15 px-1.5 py-0.5 font-nunito text-[0.58rem] font-extrabold uppercase tracking-wide text-warn">
                         En construcción

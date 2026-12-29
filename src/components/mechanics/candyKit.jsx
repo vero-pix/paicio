@@ -101,9 +101,12 @@ const METER_STYLE = {
 }
 
 // Medidor "barra de vida" temático (variant: flame | crowd | vault).
-export function LifeBar({ variant, label, value }) {
+// `value` es el número REAL que se muestra; `max` fija la escala de la barra
+// (por defecto 100) y `unit` el sufijo. Así un medidor "malo cuando sube"
+// (inflación, desempleo) muestra su cifra real y no su complemento.
+export function LifeBar({ variant, label, value, max = 100, unit = '%' }) {
   const s = METER_STYLE[variant] ?? METER_STYLE.crowd
-  const pct = Math.max(0, Math.min(100, value))
+  const pct = Math.max(0, Math.min(100, (value / max) * 100))
   const display = Math.round(useCountUp(value, 700))
   return (
     <div className="flex items-center gap-2.5">
@@ -133,7 +136,7 @@ export function LifeBar({ variant, label, value }) {
             className="font-round text-[0.82rem] font-bold tabular-nums"
             style={{ color: s.color }}
           >
-            {display}%
+            {display}{unit}
           </span>
         </div>
         <div
@@ -305,30 +308,45 @@ export function EndPanel({ text, onComplete }) {
 // Se auto-abre la primera vez que se encuentra en la sesión.
 export function EduChip({ conceptId, label, onSeen }) {
   const [open, setOpen] = useState(false)
-  const mounted = useRef(false)
+  const rootRef = useRef(null)
   const c = concepts[conceptId]
+
+  // La primera vez en la sesión el chip late para invitar a abrirlo; ya no se
+  // abre solo (tapaba los medidores al entrar a la partida).
+  const [nuevo, setNuevo] = useState(() => !autoShown.has(conceptId))
+  useEffect(() => {
+    autoShown.add(conceptId)
+  }, [conceptId])
+
+  // Cierra con Escape o tocando fuera.
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+
   if (!c) return null
 
-  useEffect(() => {
-    if (!mounted.current && !autoShown.has(conceptId)) {
-      autoShown.add(conceptId)
-      mounted.current = true
-      setOpen(true)
-      onSeen?.(conceptId)
-    }
-  }, [conceptId, onSeen])
-
   return (
-    <div className="relative inline-block">
+    <div ref={rootRef} className="relative inline-block">
       <button
         type="button"
         onClick={() => {
           const next = !open
           setOpen(next)
+          setNuevo(false)
           if (next) onSeen?.(conceptId)
         }}
         aria-expanded={open}
-        className="rounded-full border border-dashed border-ink-mute/60 bg-surface/70 px-2.5 py-1 font-nunito text-[0.66rem] font-bold text-ink-soft transition-colors hover:border-ink-mute"
+        className={`rounded-full border border-dashed border-ink-mute/60 bg-surface/70 px-2.5 py-1 font-nunito text-[0.66rem] font-bold text-ink-soft transition-colors hover:border-ink-mute ${nuevo ? 'animate-slow-pulse' : ''}`}
       >
         {label || c.title} ⓘ
       </button>
@@ -337,7 +355,15 @@ export function EduChip({ conceptId, label, onSeen }) {
           role="dialog"
           className="animate-fade-up shadow-panel absolute left-0 top-full z-30 mt-2 w-64 max-w-[80vw] rounded-[16px] bg-panel p-3 text-left"
         >
-          <p className="font-round text-[0.86rem] font-bold text-ink-warm">{c.title}</p>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Cerrar"
+            className="absolute right-2 top-1.5 flex h-6 w-6 items-center justify-center rounded-full font-nunito text-[0.8rem] font-extrabold text-ink-soft"
+          >
+            ✕
+          </button>
+          <p className="pr-6 font-round text-[0.86rem] font-bold text-ink-warm">{c.title}</p>
           <p className="mt-1 font-nunito text-[0.78rem] italic text-ink-mute">{c.short}</p>
           <p className="mt-1.5 font-nunito text-[0.82rem] leading-snug text-ink-soft">{c.body}</p>
         </div>

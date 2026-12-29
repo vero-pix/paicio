@@ -2,9 +2,19 @@
 // Actualizar acá cada vez que haya un cambio que los testers deban notar.
 // La entrada [0] es la versión actual (se muestra como "v" + version).
 
-export const APP_VERSION = '0.41.0'
+export const APP_VERSION = '0.41.1'
 
 export const NOVEDADES = [
+  {
+    version: '0.41.1',
+    fecha: '29 dic 2026',
+    cambios: [
+      '⭐ El resultado de cada partida ahora refleja cómo jugaste de verdad: varios episodios (Orígenes, Chile, El Norte) mostraban "Paicio en ruinas" aunque ganaras, y los puntajes salían en cero.',
+      '🎯 "La Cueca del Cobre" ya se puede ganar, y "La Línea de Montaje" dejó de ganarse sola. En Keynes y Friedman las barras muestran la inflación y el desempleo reales (antes salían al revés).',
+      '🗺️ El mapa muestra las estrellas que llevas en cada episodio y cuántos has jugado por línea. Los episodios de Microeconomía ya tienen su ícono.',
+      '🧹 Pulido general: el objetivo queda a la vista durante la partida, las explicaciones ya no se abren solas encima del juego, textos más legibles y correcciones de redacción.',
+    ],
+  },
   {
     version: '0.41.0',
     fecha: '13 jul 2026',
@@ -185,7 +195,7 @@ export const NOVEDADES = [
     fecha: '8 jul 2026',
     cambios: [
       '🏛️ Orígenes completo: 5 episodios de historia del pensamiento económico.',
-      '📏 Episodio 12: "La Regla Monetaria" — Milton Friedman, Estocolmo 1976. Controlá la inflación con política monetaria y expectativas.',
+      '📏 Episodio 12: "La Regla Monetaria" — Milton Friedman, Estocolmo 1976. Controla la inflación con política monetaria y expectativas.',
       '📐 Mecánica nueva: monetaryRule. Oferta de dinero, credibilidad y la famosa regla k% de Friedman.',
     ],
   },

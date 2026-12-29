@@ -59,7 +59,7 @@ export function applyReform(state, reformId) {
     cobertura: clamp(Math.round(state.cobertura + r.efecto.cobertura)),
     costoFiscal: clamp(Math.round(state.costoFiscal + r.efecto.costoFiscal)),
     confianza: clamp(Math.round(state.confianza + r.efecto.confianza)),
-    fondo: clamp(Math.round(state.fondo + r.efecto.fondo)),
+    fondo: clamp(Math.round(state.fondo + r.efecto.fondo), 0, 300),
     reformsAplicadas: [...state.reformsAplicadas, reformId],
     historial: [...state.historial, { ronda: state.ronda, reform: reformId }],
   }
@@ -73,7 +73,7 @@ export function applyEvent(state, efecto = {}) {
     cobertura: clamp(Math.round(state.cobertura + (efecto.cobertura ?? 0))),
     costoFiscal: clamp(Math.round(state.costoFiscal + (efecto.costoFiscal ?? 0))),
     confianza: clamp(Math.round(state.confianza + (efecto.confianza ?? 0))),
-    fondo: clamp(Math.round(state.fondo + (efecto.fondo ?? 0))),
+    fondo: clamp(Math.round(state.fondo + (efecto.fondo ?? 0)), 0, 300),
   }
 }
 

@@ -50,11 +50,16 @@ function pathFor(count) {
   return paths[count] ?? paths[5]
 }
 
-export default function EpisodeSelect({ line, episodes, onSelect, onShowIntro, onStartDaily, onBack }) {
+export default function EpisodeSelect({ line, episodes, progression = {}, onSelect, onShowIntro, onStartDaily, onBack }) {
   const [showDaily, setShowDaily] = useState(false)
   const NODES = positionsFor(episodes.length)
   const PATH = pathFor(episodes.length)
-  const firstPlayable = episodes.find((e) => !e.bloqueado) ?? null
+  // Sugerido: el primer episodio jugable que aún no completas; si ya los
+  // terminaste todos, el primero de la línea.
+  const firstPlayable =
+    episodes.find((e) => !e.bloqueado && !progression[e.id]?.completed) ??
+    episodes.find((e) => !e.bloqueado) ??
+    null
   const lineInfo = line ? lineFor(line) : null
 
   return (
@@ -197,9 +202,21 @@ export default function EpisodeSelect({ line, episodes, onSelect, onShowIntro, o
                       </span>
                     </>
                   ) : (
-                    <EpisodeMotif id={ep.id} className="h-8 w-8 text-white" />
+                    <EpisodeMotif id={ep.id} className="h-8 w-8 text-white" fallback={a.icon} />
                   )}
                 </button>
+                {/* Progreso: estrellas conseguidas en este episodio. */}
+                {!locked && progression[ep.id]?.completed && (
+                  <span
+                    className="shadow-card absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-surface px-1.5 py-0.5 text-[0.62rem] leading-none"
+                    aria-label={`${progression[ep.id].stars} de 3 estrellas`}
+                  >
+                    <span aria-hidden>
+                      <span style={{ color: '#F5B331' }}>{'★'.repeat(progression[ep.id].stars)}</span>
+                      <span style={{ color: '#D8C39A' }}>{'★'.repeat(3 - progression[ep.id].stars)}</span>
+                    </span>
+                  </span>
+                )}
               </div>
 
               {/* Etiqueta */}

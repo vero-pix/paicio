@@ -346,7 +346,7 @@ export default {
         },
         {
           label: 'Declinar y mostrar fortaleza',
-          efecto: { confianza: 4 },
+          efecto: { empleo: 3 },
           replica: 'Sin ayuda de emergencia. Mandas la señal de que controlas la situación, aunque sea mentira.',
         },
       ],

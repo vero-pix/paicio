@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useEscape } from '../lib/animations.js'
 
 // ─────────────────────────────────────────────────────────────────────────
 // FeedbackButton — botón flotante de cocreación para testers.
@@ -23,6 +24,7 @@ function leerStage() {
 
 export default function FeedbackButton() {
   const [open, setOpen] = useState(false)
+  useEscape(open, () => setOpen(false))
   const [tab, setTab] = useState('write') // 'write' | 'mine'
   const [name, setName] = useState('')
   const [comment, setComment] = useState('')

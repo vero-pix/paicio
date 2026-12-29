@@ -456,7 +456,12 @@ export function stopMusic() {
 // ── Mute / volumen ────────────────────────────────────────────────────────────
 function applyVolumeToMusic() {
   const c = ctx
-  if (currentHowl) currentHowl.volume(musicSilenced() ? 0 : musicVol())
+  if (currentHowl) {
+    // El Howl pudo crearse con mute:true (partiste en silencio): hay que
+    // des-silenciarlo explícitamente, no basta con subir el volumen.
+    currentHowl.mute(musicSilenced())
+    currentHowl.volume(musicSilenced() ? 0 : musicVol())
+  }
   if (ambient && c) {
     const now = c.currentTime
     ambient.gain.gain.cancelScheduledValues(now)

@@ -92,7 +92,6 @@ export function applyEvent(state, evento, efecto = {}) {
 }
 
 export function previewAction(state, cfg, accion) {
-  if (accion.id === 'dolarizar') return {}
   return {
     inflacion: accion.inflacion ?? 0,
     apoyo: accion.apoyo ?? 0,

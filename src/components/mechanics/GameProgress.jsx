@@ -1,10 +1,17 @@
 import { useCountUp } from '../../lib/animations.js'
 
-export default function GameProgress({ mes, meses, score, accent }) {
+export default function GameProgress({ mes, meses, score, accent, goalLabel }) {
   const shown = Math.round(useCountUp(score, 600))
 
   return (
-    <div className="mt-2 flex items-center gap-2 rounded-[14px] bg-panel/70 px-3 py-1.5">
+    <>
+    {goalLabel && (
+      <p className="mt-2 flex items-center gap-1.5 px-1 font-nunito text-[0.74rem] font-extrabold leading-tight text-ink-soft">
+        <span aria-hidden>🎯</span>
+        {goalLabel}
+      </p>
+    )}
+    <div className={`${goalLabel ? 'mt-1' : 'mt-2'} flex items-center gap-2 rounded-[14px] bg-panel/70 px-3 py-1.5`}>
       <span
         key={score}
         className="animate-pop-big flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-round text-[0.74rem] font-bold tabular-nums"
@@ -42,5 +49,6 @@ export default function GameProgress({ mes, meses, score, accent }) {
         {mes}/{meses}
       </span>
     </div>
+    </>
   )
 }

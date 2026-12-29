@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useEscape } from '../lib/animations.js'
 import { accentFor } from '../theme/accents.js'
 import {
   todayISO,
@@ -26,6 +27,7 @@ export default function DailyPanel({ onPlay, onClose }) {
   const [result, setResult] = useState(() => readDaily(iso))
   const [left, setLeft] = useState(() => msToTomorrow())
   const [shared, setShared] = useState(false)
+  useEscape(true, onClose)
 
   // Countdown al próximo reto (solo corre si ya jugaste).
   useEffect(() => {

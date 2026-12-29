@@ -57,7 +57,8 @@ export function playRound(state, strategy, tier) {
   return {
     ...state,
     ronda: state.ronda + 1,
-    cobre: clamp(state.cobre + ganancia - costoInversion),
+    // El cobre se acumula sin tope (la meta es 700): solo no baja de cero.
+    cobre: Math.max(0, Math.round(state.cobre + ganancia - costoInversion)),
     codelco: strategy === 'invertir' ? clamp(state.codelco + 0.15, 1, 3) : state.codelco,
     historial: [...state.historial, { ronda: state.ronda, strategy: strategy, tier: tier, ganancia: Math.round(ganancia - costoInversion) }],
   }
