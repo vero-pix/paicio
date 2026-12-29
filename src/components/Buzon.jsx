@@ -21,14 +21,14 @@ export default function Buzon() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`/api/feedback?pass=${encodeURIComponent(clave)}`)
+      const res = await fetch('/api/feedback', { headers: { 'x-buzon-pass': clave } })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Error')
       setItems(data.items || [])
       setAuthed(true)
       // Analítica (mejor esfuerzo: no bloquea el buzón si aún no hay datos/tabla).
       try {
-        const r = await fetch(`/api/evento?pass=${encodeURIComponent(clave)}`)
+        const r = await fetch('/api/evento', { headers: { 'x-buzon-pass': clave } })
         if (r.ok) setStats(await r.json())
       } catch { /* sin analítica, no crítico */ }
     } catch (e) {

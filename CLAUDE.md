@@ -5,7 +5,8 @@ Juego educativo de política económica. **En producción** en https://paicio.ec
 ## Stack — corrige al global
 
 El CLAUDE.md global menciona Next 16: **aquí no**. Este proyecto es **React 18 + Vite 6 + Tailwind v4**,
-sin Next y sin backend. Todo el estado vive en el cliente.
+sin Next. El estado del juego vive en el cliente (localStorage); el único backend son las funciones
+de `api/` (buzón de feedback y eventos anónimos de partida) sobre un Supabase propio.
 
 ## Estructura
 
